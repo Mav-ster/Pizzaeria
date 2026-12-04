@@ -74,10 +74,12 @@ class Order{
  const phoneRegex = /^\d{3}-\d{3}-\d{4}$/;
 const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const nameRegex = /^[a-zA-Z][a-zA-Z\s'-]*$/;
+const addressRegex = /^[a-zA-Z\s'-]+$/;
+const zipcodeRegex = /^\d{5}(-\d{4})?$/;
 
 class Customer{
     #orders = [];
-    constructor(name, email, phone){
+    constructor(name, email, phone, address, zipcode){
           if (!nameRegex.test(name)){
             throw new Error("Invalid customer name");   
         }
@@ -87,10 +89,17 @@ class Customer{
         if (!phoneRegex.test(phone)){
             throw new Error("Invalid customer phone number");   
         }
+        if (!addressRegex.test(address)){
+            throw new Error("Invalid customer address");   
+        }
+        if (!zipcodeRegex.test(zipcode)){
+            throw new Error("Invalid customer zipcode");   
+        }
         this.name = name;
         this.email = email;
         this.phone = phone;
-      
+        this.address = address;
+        this.zipcode = zipcode;
     }
     placeOrder(){
         const order = new Order(this);
@@ -120,7 +129,7 @@ class Menu{
     #toppings = [
         new Topping("pepperoni", 1.5),
         new Topping("mushrooms", 1.0),
-        new Topping("onions", 0.5), 
+        new Topping("Sausage", 2.0), 
     ];
     //just a reminder that using new Topping() is a better way to create toppings than using objects, but I will leave the objects for sizes and crusts for now since they are simple enough.
     //methods
@@ -165,4 +174,3 @@ class OrderStatus{
     order.status = this.status[current + 1];
    }
 }
-
