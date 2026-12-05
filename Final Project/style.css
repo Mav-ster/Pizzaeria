@@ -18,7 +18,9 @@ form{
     background-color:#a9481b;
     color:white;
 }
-
+#crust-options label{
+  margin-right:5%;
+}
 
 
 
