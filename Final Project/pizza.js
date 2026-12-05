@@ -69,6 +69,9 @@ class Order{
     addPizza(pizza){
         this.#pizzas.push(pizza);
     }
+    get pizzas(){
+    return [...this.#pizzas];
+}
 }
 //regex for validation of customer input use for the form
  const phoneRegex = /^\d{3}-\d{3}-\d{4}$/;
@@ -89,12 +92,14 @@ class Customer{
         if (!phoneRegex.test(phone)){
             throw new Error("Invalid customer phone number");   
         }
-        if (!addressRegex.test(address)){
-            throw new Error("Invalid customer address");   
+        
+        if(address !== "" && !addressRegex.test(address)){
+            throw new Error("invalid address")
         }
-        if (!zipcodeRegex.test(zipcode)){
-            throw new Error("Invalid customer zipcode");   
+        if(zipcode !== "" && !zipcodeRegex.test(zipcode)){
+            throw new Error("invalid zipcode")
         }
+
         this.name = name;
         this.email = email;
         this.phone = phone;
@@ -161,7 +166,7 @@ menu.addSize({ name: "Large", price: 12 });
 console.log(menu.sizes);
 
 */
-
+/*
 class OrderStatus{
      status = ["pending", "preparing", "ready", "delivered"];
     //method
@@ -174,3 +179,4 @@ class OrderStatus{
     order.status = this.status[current + 1];
    }
 }
+   /*

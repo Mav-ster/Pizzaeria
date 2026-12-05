@@ -51,7 +51,6 @@ form{
   transform: scale(0.8);
   transition: 0.5s;
 }
-#pickup:checked ~ .reveal-if-active,
 #delivery:checked ~ .reveal-if-active {
   opacity: 1;
   max-height: 200px;

@@ -81,7 +81,9 @@ function startOrder() {
     currentCustomer = new Customer(
       document.querySelector("#name").value.trim(),
       document.querySelector("#email").value.trim(),
-      document.querySelector("#phone").value.trim()
+      document.querySelector("#phone").value.trim(),
+      document.querySelector("#address").value.trim(),
+      document.querySelector("#zipcode").value.trim()
     );
     currentOrder = currentCustomer.placeOrder();
     error.textContent = "";
@@ -105,7 +107,7 @@ function renderSummary() {
     summary.append(line);
   });
 
-  document.querySelector("#total-price").value = currentOrder.getTotal().toFixed(2);
+  document.querySelector("#final-price").value = currentOrder.getTotal().toFixed(2);
 }
 
 //order
@@ -145,46 +147,24 @@ button.addEventListener("click", () => {
   currentOrder.addPizza(pizza);
   renderSummary();
 });
-//extra crust code
-const chosenName = dropdown.value;
-const chosenSize = menu.sizes.find(size => size.name === chosenName);
-console.log(chosenSize);
-
-const crustInput = document.querySelector("input[name='crust']:checked");
-const error = document.querySelector("#error-message");
-
-if (crustInput === null) {
-  error.textContent = "Please choose a crust";
-  return;
-}
-
-error.textContent = "";   // clear any old message
-
-const chosenCrustName = crustInput.value;
-const chosenCrust = menu.crusts.find(crust => crust.name === chosenCrustName);
-console.log(chosenCrust);
-
-//pizza creation
-const pizza = new Pizza(chosenSize, chosenCrust);
-
-const checkedToppings = document.querySelectorAll("input[name='topping']:checked");
-checkedToppings.forEach(box => {
-  const topping = menu.toppings.find(t => t.name === box.value);
-  pizza.addTopping(topping);
-});
-
-console.log(pizza.getPrice());
-
 //placing order
 const form = document.querySelector('form');
+form.addEventListener("reset", () => {
+  currentOrder = null;
+  currentCustomer = null;
+  document.querySelector("#order-summary").textContent= "";
+  document.querySelector("#final-price").value = "";
+  document.querySelector("#error-message").textContent = "";
+
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
 
   const message = document.querySelector("#error-message");
 
-if(form === null){
-  message.textConent= "Please complete order.";
+if(currentOrder === null){
+  message.textContent= "Please complete order.";
   return;
 }
 if(currentOrder.pizzas.length === 0){
@@ -192,7 +172,7 @@ if(currentOrder.pizzas.length === 0){
   return;
 }
 
-message.textContent = "";
+message.textContent =  `Thank you, your total is: $${currentOrder.getTotal().toFixed(2)}`;
 
 
 });
