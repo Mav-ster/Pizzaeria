@@ -1,3 +1,6 @@
+
+//orderstatus is build and tested but is not added to html webpage
+
 //required div appears
 const deliveryRadio = document.querySelector("#delivery");
 const addressInputs = document.querySelectorAll("#address-fields input");
@@ -171,4 +174,26 @@ checkedToppings.forEach(box => {
 });
 
 console.log(pizza.getPrice());
+
+//placing order
+const form = document.querySelector('form');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const message = document.querySelector("#error-message");
+
+if(form === null){
+  message.textConent= "Please complete order.";
+  return;
+}
+if(currentOrder.pizzas.length === 0){
+  message.textContent = "Please add atleast one pizza.";
+  return;
+}
+
+message.textContent = "";
+
+
+});
 
