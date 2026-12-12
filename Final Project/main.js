@@ -172,7 +172,7 @@ if(currentOrder.pizzas.length === 0){
   return;
 }
 
-message.textContent =  `Thank you, your total is: $${currentOrder.getTotal().toFixed(2)}`;
+message.textContent =  `Thank you, your order will be ready soon!`;
 
 
 });

@@ -4,14 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Joti+One&display=swap" rel="stylesheet">
     <title>Ramero's Pizzaeria</title>
 </head>
+<nav id="navbar">
+  <nav id="left">
+  <img id="corner" src="logo.png" alt="logo">
+  <span id="nav-brand"> Ramero's Pizzeria</span>
+  </nav>
+  <ul id="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Menu</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
 <body>
     <div id="welcome">
         <h2>Welcome to Ramero's Pizzaeria</h2>
     <p>Authentic Pizza never tasted better!</p>
-    </div>
-    <form   action="action.html" method="post">
+    <img id="logo" src="logo.png" alt="pizza" >
+  </div>
+    <h1 id="order">pizza Order</h1>
+    <hr id="divider">
+    <form   method="post">
       <fieldset id="customer">
     <legend>Customer Information</legend>
     <label for="name">Name:</label>
@@ -72,10 +91,11 @@
 
 
   <p id="error-message" role="alert"></p>
-
+  <div id="buttons">
   <button type="button" id="add-to-order">Add to order</button>
   <button type="submit">Place Order</button>
   <button type="reset">Start Over</button>
+  </div>
 </form>
 
 <script src="pizza.js" defer></script>
