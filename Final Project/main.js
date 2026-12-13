@@ -4,7 +4,7 @@
 //required div appears
 const deliveryRadio = document.querySelector("#delivery");
 const addressInputs = document.querySelectorAll("#address-fields input");
-
+const zipcodeInput = document.querySelector("#zipcode");
 function updateAddressFields() {
   const isDelivery = deliveryRadio.checked;
   addressInputs.forEach(input => {
@@ -74,7 +74,6 @@ let currentOrder = null;
 
 function startOrder() {
   if (currentOrder) return true;
-
   const error = document.querySelector("#error-message");
 
   try {
@@ -119,6 +118,14 @@ button.addEventListener("click", () => {
 
   const error = document.querySelector("#error-message");
 
+ if (deliveryRadio.checked && (
+  document.querySelector("#address").value.trim() === "" || 
+  document.querySelector("#zipcode").value.trim() === ""))
+   {
+  error.textContent = "Please enter  your delivery address and zipcode.";
+  return;
+}
+if (!startOrder()) return;
   // 2. size
   const chosenName = dropdown.value;
   const chosenSize = menu.sizes.find(size => size.name === chosenName);
